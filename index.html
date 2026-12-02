@@ -88,7 +88,8 @@ function illustratedDiagram(w){
  case 'transform':case 'copy':g=icon(p1,80,54)+rect(135,34,90,40,'var(--accentbg)',line,20)+arrow(149,54,211,54)+icon(p2,280,54,green);break;
  case 'spark':g=icon(p1,76,58)+icon('bolt',180,51,red,1.15)+path('M145 20 132 8 M213 20 226 8 M143 84 129 98 M217 84 231 98',red)+icon(p2,286,58,green);break;
  case 'cut':g=icon(p1,78,54)+path('M180 7V103',red,'stroke-dasharray="5 5"')+icon('scissors',180,53,red,.83)+icon(p2,284,54,muted,.92);break;
- case 'scale':g=path('M180 19V99 M99 37H261 M99 37L70 79H128Z M261 37L232 79H290Z M153 99H207',muted)+icon(p1,99,56,blue,.55)+icon(p2,261,56,green,.55);break;
+ case 'scale':{const unequal=['negligible','frivolous','dilettante','wanting'].includes(w);const y1=unequal?22:37,y2=unequal?52:37;g=path(`M180 19V99 M99 ${y1}L261 ${y2} M99 ${y1}L70 ${y1+42}H128Z M261 ${y2}L232 ${y2+42}H290Z M153 99H207`,muted)+icon(p1,99,y1+19,blue,w==='negligible'?.24:.55)+icon(p2,261,y2+19,green,.55);break;}
+ case 'lens':g=icon(p1,67,54,muted,.88)+circ(180,43,38,blue,'var(--accentbg)')+path('M207 70L235 98',blue,'stroke-width="5"')+icon(p2,180,43,green,.86)+icon(p2,296,54,muted,.50);break;
  case 'quantity':g=icon(p1,61,54,blue,.9)+[0,1,2,3,4,5].map(i=>icon(p2,157+i%3*68,29+Math.floor(i/3)*51,green,.52)).join('');break;
  case 'overflow':g=path('M100 15 115 100H245L260 15',muted)+rect(115,37,130,61,'var(--accentbg)')+path('M105 37H250Q285 37 283 67',blue)+icon(p1,180,67,blue,.62)+icon(p2,308,70,green,.65);break;
  case 'path':g=icon(p1,44,78)+path('M80 85C111 85 100 19 157 19S208 89 250 52',blue,'stroke-dasharray="5 5"')+arrow(248,53,277,53)+icon(p2,310,40,green,.85);break;
